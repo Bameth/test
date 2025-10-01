@@ -1,0 +1,115 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import aliouImg from './assets/img/Aliou-mbaye.jpg';
+// Tu peux décommenter ou ajouter d'autres imports si tu veux d'autres images
+
+const actualites = [
+  {
+    id: 1,
+    position: 'left',
+    date: '01/03/2025',
+    title: 'Alioune Mbaye (Accel Tech), Agir Pour La Souveraineté Technologique de l’Afrique',
+    subtitle: 'Forbes Afrique',
+    image: aliouImg,
+    borderColor: 'border-orange-500',
+    link: 'https://forbesafrique.com/article/alioune-mbaye-accel-tech',
+  },
+  {
+    id: 2,
+    position: 'right',
+    date: '01/03/2025',
+    title: 'Alioune Mbaye (Accel Tech), Agir Pour La Souveraineté Technologique de l’Afrique',
+    subtitle: 'Forbes Afrique',
+    image: aliouImg,
+    borderColor: 'border-orange-500',
+    link: 'https://forbesafrique.com/article/alioune-mbaye-accel-tech',
+  },
+  {
+    id: 3,
+    position: 'left',
+    date: '01/03/2025',
+    title: 'Alioune Mbaye (Accel Tech), Agir Pour La Souveraineté Technologique de l’Afrique',
+    subtitle: 'Forbes Afrique',
+    image: aliouImg,
+    borderColor: 'border-orange-500',
+    link: 'https://forbesafrique.com/article/alioune-mbaye-accel-tech',
+  },
+];
+
+const Actualites = () => {
+  return (
+    <section className="py-10 bg-white relative">
+      {/* Titre */}
+      <h2
+        id="actualites"
+        className="text-center text-6xl md:text-6xl text-[#fa5c1c] font-semibold mb-2"
+      >
+        ACTUALITÉS
+      </h2>
+      <p className="text-center text-lg text-black mb-8 max-w-3xl mx-auto font-serif">
+         Suivez l’actualité et découvrez les initiatives qui façonnent l’avenir technologique du continent africain.
+      </p>
+
+      {/* Timeline centrale */}
+      <div className="relative max-w-6xl mx-auto">
+        {/* Ligne verticale */}
+        <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-black"></div>
+
+        <div className="space-y-12">
+          {actualites.map((item) => {
+            const isLeft = item.position === 'left';
+            const initialX = isLeft ? -100 : 100;
+
+            return (
+              <motion.div
+                key={item.id}
+                className={`flex flex-col md:flex-row items-center ${
+                  isLeft ? 'md:justify-start' : 'md:justify-end'
+                } relative`}
+                initial={{ opacity: 0, x: initialX }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ amount: 0.3 }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+              >
+                {/* Article cliquable */}
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`bg-orange-100 p-4 rounded-xl shadow-md w-[280px] md:w-[360px] relative z-10
+                    border-2 ${item.borderColor}
+                    ${
+                      isLeft
+                        ? 'md:ml-0 md:mr-auto'
+                        : 'md:mr-0 md:ml-auto'
+                    }
+                    hover:shadow-xl transition-shadow duration-300
+                  `}
+                >
+                  <div className="rounded-xl overflow-hidden border-2 border-orange-500 mb-3 h-40">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <p className="text-sm text-gray-800">{item.title}</p>
+                  <p className="font-semibold text-black">{item.subtitle}</p>
+                </a>
+
+                {/* Date */}
+                <div className="absolute left-1/2 transform -translate-x-1/2 h-full flex items-center">
+                  <div className="bg-white px-5 font-bold text-sm text-gray-600 whitespace-nowrap">
+                    {item.date}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Actualites;

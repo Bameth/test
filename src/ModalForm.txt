@@ -1,0 +1,83 @@
+// ModalForm.js
+import React from "react";
+
+export default function ModalForm({ isOpen, onClose }) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center px-4">
+      <div className="bg-white rounded-lg shadow-lg max-w-md w-full p-6 relative animate-fadeIn">
+        <button
+          onClick={onClose}
+          className="absolute top-3 right-3 text-gray-500 hover:text-black text-xl font-bold"
+        >
+          ×
+        </button>
+
+        <h2 className="text-xl font-semibold mb-4 text-center font-serif">
+          Contact Service Commercial
+        </h2>
+
+        <form className="flex flex-col gap-4">
+          <div>
+            <label className="block text-sm font-semibold mb-1">Nom</label>
+            <input
+              type="text"
+              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:border-blue-300"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold mb-1">Prénom</label>
+            <input
+              type="text"
+              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:border-blue-300"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold mb-1">Email</label>
+            <input
+              type="email"
+              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:border-blue-300"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold mb-1">Téléphone</label>
+            <input
+              type="tel"
+              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:border-blue-300"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold mb-1">
+              Mobile de contact
+            </label>
+            <select
+              className="w-full border rounded px-3 py-2 focus:outline-none focus:ring focus:border-blue-300"
+              required
+            >
+              <option value="">Choisissez une option</option>
+              <option value="ECM">ECM</option>
+              <option value="OMNI">OMNI</option>
+              <option value="CLOUD">CLOUD</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            className="bg-[#fa5c1c] text-white font-semibold rounded px-4 py-2 hover:bg-[#e04d16] transition"
+          >
+            Envoyer
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
